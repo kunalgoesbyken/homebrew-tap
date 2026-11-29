@@ -16,8 +16,9 @@ cask "gostman" do
 
   # The build is ad-hoc signed and not notarized, so on first launch macOS
   # would send the user to System Settings > Privacy & Security > Open Anyway.
-  # Clearing the quarantine flag at install time avoids that. This is acceptable in a personal tap; the official
-  # homebrew-cask repository would require a notarized build instead.
+  # Clearing the quarantine flag at install time avoids that. This is fine in
+  # a personal tap; the official homebrew-cask repository would require a
+  # notarized build instead.
   postflight do
     system_command "/usr/bin/xattr",
                    args: ["-dr", "com.apple.quarantine", "#{appdir}/Gostman.app"],
