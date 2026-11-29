@@ -13,6 +13,30 @@ sha() {
   echo "$found"
 }
 
+linux_block() {
+  if awk '$2 == "gostman-cli-linux-arm64.tar.gz" { found = 1 } END { exit !found }' <<<"$sums"; then
+    cat <<LINUX
+  on_linux do
+    if Hardware::CPU.arm?
+      url "https://github.com/$repo/releases/download/v#{version}/gostman-cli-linux-arm64.tar.gz"
+      sha256 "$(sha gostman-cli-linux-arm64.tar.gz)"
+    else
+      url "https://github.com/$repo/releases/download/v#{version}/gostman-cli-linux-amd64.tar.gz"
+      sha256 "$(sha gostman-cli-linux-amd64.tar.gz)"
+    end
+  end
+LINUX
+  else
+    cat <<LINUX
+  on_linux do
+    depends_on arch: :x86_64
+    url "https://github.com/$repo/releases/download/v#{version}/gostman-cli-linux-amd64.tar.gz"
+    sha256 "$(sha gostman-cli-linux-amd64.tar.gz)"
+  end
+LINUX
+  fi
+}
+
 cat > Casks/gostman.rb <<CASK
 cask "gostman" do
   version "$version"
@@ -30,9 +54,9 @@ cask "gostman" do
 
   app "Gostman.app"
 
-  # The build is ad-hoc signed and not notarized, so macOS would ask for a
-  # right-click > Open on first launch. Clearing the quarantine flag at install
-  # time avoids that. This is acceptable in a personal tap; the official
+  # The build is ad-hoc signed and not notarized, so on first launch macOS
+  # would send the user to System Settings > Privacy & Security > Open Anyway.
+  # Clearing the quarantine flag at install time avoids that. This is acceptable in a personal tap; the official
   # homebrew-cask repository would require a notarized build instead.
   postflight do
     system_command "/usr/bin/xattr",
@@ -41,8 +65,12 @@ cask "gostman" do
   end
 
   zap trash: [
-    "~/Library/Application Support/Gostman",
-    "~/Library/Caches/Gostman",
+    "~/.local/share/Gostman",
+    "~/Library/Caches/app.gostman.desktop",
+    "~/Library/HTTPStorages/app.gostman.desktop",
+    "~/Library/Preferences/app.gostman.desktop.plist",
+    "~/Library/Saved Application State/app.gostman.desktop.savedState",
+    "~/Library/WebKit/app.gostman.desktop",
   ]
 end
 CASK
@@ -64,10 +92,7 @@ class GostmanCli < Formula
     end
   end
 
-  on_linux do
-    url "https://github.com/$repo/releases/download/v#{version}/gostman-cli-linux-amd64.tar.gz"
-    sha256 "$(sha gostman-cli-linux-amd64.tar.gz)"
-  end
+$(linux_block)
 
   def install
     bin.install "gostman"

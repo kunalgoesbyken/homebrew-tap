@@ -15,6 +15,7 @@ class GostmanCli < Formula
   end
 
   on_linux do
+    depends_on arch: :x86_64
     url "https://github.com/kunalgoesbyken/gostman/releases/download/v#{version}/gostman-cli-linux-amd64.tar.gz"
     sha256 "424b881c2bbdf000d627cb6085503eac314bb520ec7f9a5abc9055c0090d7fb1"
   end

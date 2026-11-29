@@ -14,9 +14,9 @@ cask "gostman" do
 
   app "Gostman.app"
 
-  # The build is ad-hoc signed and not notarized, so macOS would ask for a
-  # right-click > Open on first launch. Clearing the quarantine flag at install
-  # time avoids that. This is acceptable in a personal tap; the official
+  # The build is ad-hoc signed and not notarized, so on first launch macOS
+  # would send the user to System Settings > Privacy & Security > Open Anyway.
+  # Clearing the quarantine flag at install time avoids that. This is acceptable in a personal tap; the official
   # homebrew-cask repository would require a notarized build instead.
   postflight do
     system_command "/usr/bin/xattr",
@@ -25,7 +25,11 @@ cask "gostman" do
   end
 
   zap trash: [
-    "~/Library/Application Support/Gostman",
-    "~/Library/Caches/Gostman",
+    "~/.local/share/Gostman",
+    "~/Library/Caches/app.gostman.desktop",
+    "~/Library/HTTPStorages/app.gostman.desktop",
+    "~/Library/Preferences/app.gostman.desktop.plist",
+    "~/Library/Saved Application State/app.gostman.desktop.savedState",
+    "~/Library/WebKit/app.gostman.desktop",
   ]
 end
