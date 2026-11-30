@@ -1,23 +1,27 @@
 class GostmanCli < Formula
   desc "Gostman command line: run API collections in CI, mock, capture, and MCP for agents"
   homepage "https://github.com/kunalgoesbyken/gostman"
-  version "1.24.0"
+  version "1.25.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/kunalgoesbyken/gostman/releases/download/v#{version}/gostman-cli-darwin-arm64.tar.gz"
-      sha256 "2452927686216a3c1c6b9488ea4cf259e5adac91250225889bccb46fdc4340fc"
+      sha256 "1e948e8a70edf5af67568178a3ec2634138943952837b7254c285c806e8de59b"
     else
       url "https://github.com/kunalgoesbyken/gostman/releases/download/v#{version}/gostman-cli-darwin-amd64.tar.gz"
-      sha256 "eca27b4c19d53a8f440870c8520c6d32ab9fde12a9f59e2aedc51ed96ee5db6f"
+      sha256 "e2c82413383eb41553e03d53e477c3dd9ada26d0b5bebb60c62a875a9ad9467b"
     end
   end
 
   on_linux do
-    depends_on arch: :x86_64
-    url "https://github.com/kunalgoesbyken/gostman/releases/download/v#{version}/gostman-cli-linux-amd64.tar.gz"
-    sha256 "424b881c2bbdf000d627cb6085503eac314bb520ec7f9a5abc9055c0090d7fb1"
+    if Hardware::CPU.arm?
+      url "https://github.com/kunalgoesbyken/gostman/releases/download/v#{version}/gostman-cli-linux-arm64.tar.gz"
+      sha256 "df6c8964cfffa5d5ca73e7b2dcc583b9214240eae67bd8d233e89a609514e6fc"
+    else
+      url "https://github.com/kunalgoesbyken/gostman/releases/download/v#{version}/gostman-cli-linux-amd64.tar.gz"
+      sha256 "4243e44b506bfb439170c50c7b6f39467cf297f019a7464f05ccd793b09275d0"
+    end
   end
 
   def install
