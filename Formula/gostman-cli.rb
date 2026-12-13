@@ -17,7 +17,7 @@ class GostmanCli < Formula
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/kunalgoesbyken/gostman/releases/download/v#{version}/gostman-cli-linux-arm64.tar.gz"
-      sha256 "84194ad59aa58c29f3c3d7c7a8172430adf690b7ba5aa52da0f4ab4d819cd123"
+      sha256 "833aec5549b47534a17856b206b1424da3b6cfbc5c1d8a7a6c0f2763a592005e"
     else
       url "https://github.com/kunalgoesbyken/gostman/releases/download/v#{version}/gostman-cli-linux-amd64.tar.gz"
       sha256 "b822e02d2ae533e240f7da05062463137eff3184c1a18c77d59cace0e59bfe13"
