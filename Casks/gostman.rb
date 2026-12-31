@@ -1,6 +1,6 @@
 cask "gostman" do
-  version "1.36.0"
-  sha256 "ce0142b1832e8f7c0bee51194e9d963d08b1fb854b82140c8adc911606d7b772"
+  version "1.37.0"
+  sha256 "ce49cad70515b15ed75cc866f3d109398c7bde882182afebf4121202ad111487"
 
   url "https://github.com/kunalgoesbyken/gostman/releases/download/v#{version}/Gostman-darwin-universal.dmg"
   name "Gostman"
